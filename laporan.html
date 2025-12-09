@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Laporan Harian - Mutiara Motor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    background: url("https://img.freepik.com/free-photo/motorcycle-repair-garage_23-2150872596.jpg") no-repeat center center fixed;
+    background-size: cover;
+    font-family: Arial, sans-serif;
+    backdrop-filter: blur(4px);
+}
+
+.header {
+    background: rgba(0, 80, 0, 0.85);
+    color: white;
+    padding: 18px;
+    text-align: center;
+    font-size: 26px;
+    border-bottom: 3px solid #00ff6a;
+    font-weight:bold;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    margin-top: 30px;
+    background: rgba(255,255,255,0.9);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table, th, td {
+    border: 1px solid #555;
+}
+
+th {
+    background: #00b347;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 8px;
+    text-align: center;
+}
+
+.btn {
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    background: #00a13a;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    margin-top: 15px;
+    transition: .3s;
+}
+.btn:hover {
+    background: #00ff7b;
+    color:black;
+}
+</style>
+</head>
+<body>
+
+<div class="header">📊 LAPORAN HARIAN KAS - MUTIARA MOTOR</div>
+
+<div class="container">
+
+    <button class="btn" onclick="downloadExcel()">📥 Export Excel</button>
+
+    <table id="laporanTable">
+        <tr>
+            <th>Tanggal</th>
+            <th>Jenis</th>
+            <th>Keterangan</th>
+            <th>Nominal (Rp)</th>
+            <th>Saldo Berjalan</th>
+        </tr>
+    </table>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    loadData();
+});
+
+function loadData() {
+    const data = JSON.parse(localStorage.getItem("kasData")) || [];
+    const tabel = document.getElementById("laporanTable");
+    let saldo = 0;
+
+    data.forEach(row => {
+        saldo += Number(row.nominal);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td>${row.tanggal}</td>
+            <td>${row.jenis}</td>
+            <td>${row.keterangan}</td>
+            <td>${row.nominal}</td>
+            <td>${saldo}</td>
+        `;
+        tabel.appendChild(tr);
+    });
+}
+
+function downloadExcel() {
+    const data = JSON.parse(localStorage.getItem("kasData")) || [];
+
+    let csv = "Tanggal,Jenis,Keterangan,Nominal,Saldo Berjalan\n";
+    let saldo = 0;
+
+    data.forEach(d => {
+        saldo += Number(d.nominal);
+        csv += `${d.tanggal},${d.jenis},${d.keterangan},${d.nominal},${saldo}\n`;
+    });
+
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Laporan_Kas_Harian_MutiaraMotor.csv";
+    a.click();
+}
+</script>
+
+</body>
+</html>

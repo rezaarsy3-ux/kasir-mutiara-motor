@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>POS Kasir Mutiara Motor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* === ANTI CACHE AGAR BACKGROUND BARU MUNCUL === */
+body {
+    margin: 0;
+    font-family: Poppins, sans-serif;
+    background: url("https://images.unsplash.com/photo-1518176258769-f227c798150e?q=80&w=1920") no-repeat center center fixed;
+background-size: cover;
+}
+
+/* LAYER GELAP ELEGAN */
+.overlay {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+}
+
+/* HEADER HIGH-END RACING LOOK */
+.header {
+    background: linear-gradient(90deg, #003300, #00ff66, #003300);
+    padding: 22px;
+    text-align: center;
+    font-size: 34px;
+    font-weight: 800;
+    color: white;
+    text-shadow: 0 0 20px #00ff9d;
+    border-bottom: 4px solid #00ff6a;
+    animation: neon 2.3s infinite;
+    letter-spacing: 2px;
+}
+
+@keyframes neon {
+    0% { text-shadow: 0 0 10px #00ff80; }
+    50% { text-shadow: 0 0 35px #00ff80; }
+    100% { text-shadow: 0 0 10px #00ff80; }
+}
+
+.menu-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 170px;
+}
+
+/* KARTU EFEK FUTURISTIK BALAP */
+.menu-card {
+    width: 300px;
+    padding: 28px;
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 16px;
+    text-align: center;
+    border: 2px solid #00ff66;
+    backdrop-filter: blur(10px);
+    color: white;
+    font-weight: 600;
+    transition: 0.4s;
+    animation: floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.menu-card:hover {
+    transform: scale(1.14);
+    background: rgba(0, 80, 0, 0.85);
+    border-color: #00ffa2;
+    box-shadow: 0 0 25px #00ffa2;
+}
+
+.menu-card h2 {
+    color: #00ff9d;
+    margin-bottom: 10px;
+}
+
+/* FOOTER */
+.footer {
+    text-align:center;
+    margin-top:200px;
+    color:#b8ffcf;
+    font-weight:600;
+}
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="header">🏁 MUTIARA MOTOR | POS KASIR 🏁</div>
+
+<div class="menu-container">
+    <a href="kas.html" class="menu-card">
+        <h2>Input Kas Harian</h2>
+        <p>Pemasukan & Pengeluaran</p>
+    </a>
+
+    <a href="laporan.html" class="menu-card">
+        <h2>Laporan Harian</h2>
+        <p>Rekap • Export Excel / PDF</p>
+    </a>
+</div>
+
+<div class="footer">© 2025 Mutiara Motor — Racing Garage & Service Pro</div>
+
+</body>
+</html>

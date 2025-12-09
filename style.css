@@ -1,0 +1,123 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: linear-gradient(rgba(0,80,0,0.75), rgba(0,30,0,0.95)),
+    url("https://img.freepik.com/free-photo/dark-custom-motorcycle-garage_23-2149623544.jpg") center/cover fixed no-repeat;
+    font-family: Arial, sans-serif;
+}
+
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.60);
+    backdrop-filter: blur(3px);
+    z-index: 1;
+}
+
+header {
+    position: relative;
+    text-align: center;
+    padding-top: 50px;
+    z-index: 3;
+}
+
+header h1 {
+    font-size: 45px;
+    font-weight: 700;
+}
+
+header p {
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.dashboard {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 70px;
+    z-index: 3;
+    position: relative;
+}
+
+.card {
+    width: 260px;
+    height: 140px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 15px rgba(250, 0, 0, 0.3);
+    text-align: center;
+    padding-top: 25px;
+}
+
+.card h3 {
+    font-size: 18px;
+}
+
+.card h2 {
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+/* Animasi fade up */
+.card-animate {
+    animation: slideUp 0.9s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes slideUp {
+    0% { transform: translateY(50px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+.card-animate:nth-child(1) { animation-delay: 0.2s; }
+.card-animate:nth-child(2) { animation-delay: 0.4s; }
+.card-animate:nth-child(3) { animation-delay: 0.6s; }
+
+/* Animasi Judul */
+.title-animate {
+    animation: zoomFade 1.2s ease forwards;
+    opacity: 0;
+}
+
+@keyframes zoomFade {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Tombol glow neon */
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 60px;
+    z-index: 3;
+    position: relative;
+}
+
+button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    color: rgb(255, 255, 255);
+    background: rgba(255, 50, 50, 0.7);
+    text-transform: uppercase;
+}
+
+.btn-animate {
+    transition: 0.25s ease-in-out;
+}
+
+.btn-animate:hover {
+    transform: scale(1.07);
+    box-shadow: 0px 0px 15px rgba(255, 50, 50, 1);
+}
